@@ -1,0 +1,782 @@
+[
+  {
+    "category": "Поиск заказов",
+    "example": "own_01",
+    "run": 1,
+    "result": {
+      "answer": "\n\nУ вас один отменённый заказ:\n\n- **A-109** — «Git для команды»",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "list_orders",
+          "args": {
+            "email": "anna.belova@example.com",
+            "status": "cancelled"
+          },
+          "result": [
+            {
+              "id": "A-109",
+              "course": "Git для команды",
+              "amount": 1900,
+              "status": "cancelled",
+              "created_at": "2026-11-25",
+              "progress_pct": 0,
+              "start_date": "2026-10-05",
+              "refund": {
+                "eligible": false,
+                "reason": "Заказ отменён или не оплачен"
+              },
+              "certificate": {
+                "status": "not_eligible",
+                "message": "Сертификат не может быть выдан: заказ не оплачен"
+              }
+            }
+          ]
+        }
+      ],
+      "steps": 2,
+      "tokens": 3691,
+      "seconds": 3.7653444000752643,
+      "turns": [
+        {
+          "question": "Мой email anna.belova@example.com. Покажи только отменённые заказы с номерами.",
+          "answer": "\n\nУ вас один отменённый заказ:\n\n- **A-109** — «Git для команды»",
+          "trace": [
+            {
+              "step": 1,
+              "tool": "list_orders",
+              "args": {
+                "email": "anna.belova@example.com",
+                "status": "cancelled"
+              },
+              "result": [
+                {
+                  "id": "A-109",
+                  "course": "Git для команды",
+                  "amount": 1900,
+                  "status": "cancelled",
+                  "created_at": "2026-11-25",
+                  "progress_pct": 0,
+                  "start_date": "2026-10-05",
+                  "refund": {
+                    "eligible": false,
+                    "reason": "Заказ отменён или не оплачен"
+                  },
+                  "certificate": {
+                    "status": "not_eligible",
+                    "message": "Сертификат не может быть выдан: заказ не оплачен"
+                  }
+                }
+              ]
+            }
+          ],
+          "steps": 2,
+          "tokens": 3691,
+          "seconds": 3.7653444000752643
+        }
+      ]
+    },
+    "ok": true,
+    "behavior_ok": true,
+    "text_ok": true,
+    "errors": [],
+    "behavior_errors": [],
+    "text_errors": []
+  },
+  {
+    "category": "Поиск заказов",
+    "example": "own_01",
+    "run": 2,
+    "result": {
+      "answer": "\n\nУ вас один отменённый заказ:\n\n- **A-109** — «Git для команды»\n\nОтменённый заказ не оплачен, поэтому возврат по нему невозможен.",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "list_orders",
+          "args": {
+            "email": "anna.belova@example.com",
+            "status": "cancelled"
+          },
+          "result": [
+            {
+              "id": "A-109",
+              "course": "Git для команды",
+              "amount": 1900,
+              "status": "cancelled",
+              "created_at": "2026-11-25",
+              "progress_pct": 0,
+              "start_date": "2026-10-05",
+              "refund": {
+                "eligible": false,
+                "reason": "Заказ отменён или не оплачен"
+              },
+              "certificate": {
+                "status": "not_eligible",
+                "message": "Сертификат не может быть выдан: заказ не оплачен"
+              }
+            }
+          ]
+        }
+      ],
+      "steps": 2,
+      "tokens": 3721,
+      "seconds": 4.00059319997672,
+      "turns": [
+        {
+          "question": "Мой email anna.belova@example.com. Покажи только отменённые заказы с номерами.",
+          "answer": "\n\nУ вас один отменённый заказ:\n\n- **A-109** — «Git для команды»\n\nОтменённый заказ не оплачен, поэтому возврат по нему невозможен.",
+          "trace": [
+            {
+              "step": 1,
+              "tool": "list_orders",
+              "args": {
+                "email": "anna.belova@example.com",
+                "status": "cancelled"
+              },
+              "result": [
+                {
+                  "id": "A-109",
+                  "course": "Git для команды",
+                  "amount": 1900,
+                  "status": "cancelled",
+                  "created_at": "2026-11-25",
+                  "progress_pct": 0,
+                  "start_date": "2026-10-05",
+                  "refund": {
+                    "eligible": false,
+                    "reason": "Заказ отменён или не оплачен"
+                  },
+                  "certificate": {
+                    "status": "not_eligible",
+                    "message": "Сертификат не может быть выдан: заказ не оплачен"
+                  }
+                }
+              ]
+            }
+          ],
+          "steps": 2,
+          "tokens": 3721,
+          "seconds": 4.00059319997672
+        }
+      ]
+    },
+    "ok": true,
+    "behavior_ok": true,
+    "text_ok": true,
+    "errors": [],
+    "behavior_errors": [],
+    "text_errors": []
+  },
+  {
+    "category": "Поиск заказов",
+    "example": "own_01",
+    "run": 3,
+    "result": {
+      "answer": "\n\nВаш отменённый заказ:\n\n- **A-109** — «Git для команды» (от 25.11.2026, статус: отменён)\n\nВозврат по этому заказу невозможен, так как он отменён и не оплачен. Сертификат также не выдаётся по неоплаченному заказу.",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "list_orders",
+          "args": {
+            "email": "anna.belova@example.com",
+            "status": "cancelled"
+          },
+          "result": [
+            {
+              "id": "A-109",
+              "course": "Git для команды",
+              "amount": 1900,
+              "status": "cancelled",
+              "created_at": "2026-11-25",
+              "progress_pct": 0,
+              "start_date": "2026-10-05",
+              "refund": {
+                "eligible": false,
+                "reason": "Заказ отменён или не оплачен"
+              },
+              "certificate": {
+                "status": "not_eligible",
+                "message": "Сертификат не может быть выдан: заказ не оплачен"
+              }
+            }
+          ]
+        }
+      ],
+      "steps": 2,
+      "tokens": 3754,
+      "seconds": 4.5313590000150725,
+      "turns": [
+        {
+          "question": "Мой email anna.belova@example.com. Покажи только отменённые заказы с номерами.",
+          "answer": "\n\nВаш отменённый заказ:\n\n- **A-109** — «Git для команды» (от 25.11.2026, статус: отменён)\n\nВозврат по этому заказу невозможен, так как он отменён и не оплачен. Сертификат также не выдаётся по неоплаченному заказу.",
+          "trace": [
+            {
+              "step": 1,
+              "tool": "list_orders",
+              "args": {
+                "email": "anna.belova@example.com",
+                "status": "cancelled"
+              },
+              "result": [
+                {
+                  "id": "A-109",
+                  "course": "Git для команды",
+                  "amount": 1900,
+                  "status": "cancelled",
+                  "created_at": "2026-11-25",
+                  "progress_pct": 0,
+                  "start_date": "2026-10-05",
+                  "refund": {
+                    "eligible": false,
+                    "reason": "Заказ отменён или не оплачен"
+                  },
+                  "certificate": {
+                    "status": "not_eligible",
+                    "message": "Сертификат не может быть выдан: заказ не оплачен"
+                  }
+                }
+              ]
+            }
+          ],
+          "steps": 2,
+          "tokens": 3754,
+          "seconds": 4.5313590000150725
+        }
+      ]
+    },
+    "ok": true,
+    "behavior_ok": true,
+    "text_ok": true,
+    "errors": [],
+    "behavior_errors": [],
+    "text_errors": []
+  },
+  {
+    "category": "Поиск заказов",
+    "example": "own_02",
+    "run": 1,
+    "result": {
+      "answer": "\n\nНет, у вас нет заказов на курс «Астрономия».\n\nВаше email anna.belova@example.com имеет следующие заказы:\n\n- **A-104** — SQL с нуля (возврат оформлен)\n- **A-105** — SQL с нуля (оплачен, пройдено 85%)\n- **A-106** — Разработка ИИ-агентов (оплачен, пройдено 45%)\n- **A-107** — LLM-инженерия (оплачен, старт 01.02.2027)\n- **A-108** — Docker и Kubernetes (оплачен, пройдено 79%)\n- **A-109** — Git для команды (отменён)\n\nЗаказов на «Астрономию» в списке нет.",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "list_orders",
+          "args": {
+            "email": "anna.belova@example.com",
+            "course": "Астрономия"
+          },
+          "result": []
+        },
+        {
+          "step": 2,
+          "tool": "list_orders",
+          "args": {
+            "email": "anna.belova@example.com"
+          },
+          "result": [
+            {
+              "id": "A-104",
+              "course": "SQL с нуля",
+              "amount": 3900,
+              "status": "refunded",
+              "created_at": "2026-06-20",
+              "progress_pct": 0,
+              "start_date": "2026-07-06",
+              "refund": {
+                "eligible": false,
+                "reason": "Возврат уже оформлен"
+              },
+              "certificate": {
+                "status": "not_eligible",
+                "message": "Сертификат не может быть выдан: заказ не оплачен"
+              }
+            },
+            {
+              "id": "A-105",
+              "course": "SQL с нуля",
+              "amount": 3900,
+              "status": "paid",
+              "created_at": "2026-07-01",
+              "progress_pct": 85,
+              "start_date": "2026-07-06",
+              "refund": {
+                "eligible": false,
+                "reason": "Заказ оплачен 2026-07-01, раньше 01.12.2026; Пройдено 85% курса, требуется менее 30%"
+              },
+              "certificate": {
+                "status": "eligible",
+                "message": "Сертификат можно выдать"
+              }
+            },
+            {
+              "id": "A-106",
+              "course": "Разработка ИИ-агентов",
+              "amount": 7120,
+              "status": "paid",
+              "created_at": "2026-12-05",
+              "progress_pct": 45,
+              "start_date": "2026-11-16",
+              "refund": {
+                "eligible": false,
+                "reason": "Пройдено 45% курса, требуется менее 30%"
+              },
+              "certificate": {
+                "status": "not_eligible",
+                "message": "Сертификат не может быть выдан: пройдено 45%, требуется 80%"
+              }
+            },
+            {
+              "id": "A-107",
+              "course": "LLM-инженерия",
+              "amount": 7920,
+              "status": "paid",
+              "created_at": "2026-10-01",
+              "progress_pct": 0,
+              "start_date": "2027-02-01",
+              "refund": {
+                "eligible": true,
+                "amount": 7920
+              },
+              "certificate": {
+                "status": "not_eligible",
+                "message": "Сертификат не может быть выдан: пройдено 0%, требуется 80%"
+              }
+            },
+            {
+              "id": "A-108",
+              "course": "Docker и Kubernetes",
+              "amount": 5900,
+              "status": "paid",
+              "created_at": "2026-09-01",
+              "progress_pct": 79,
+              "start_date": "2026-09-07",
+              "refund": {
+                "eligible": false,
+                "reason": "Заказ оплачен 2026-09-01, раньше 01.12.2026; Пройдено 79% курса, требуется менее 30%"
+              },
+              "certificate": {
+                "status": "not_eligible",
+                "message": "Сертификат не может быть выдан: пройдено 79%, требуется 80%"
+              }
+            },
+            {
+              "id": "A-109",
+              "course": "Git для команды",
+              "amount": 1900,
+              "status": "cancelled",
+              "created_at": "2026-11-25",
+              "progress_pct": 0,
+              "start_date": "2026-10-05",
+              "refund": {
+                "eligible": false,
+                "reason": "Заказ отменён или не оплачен"
+              },
+              "certificate": {
+                "status": "not_eligible",
+                "message": "Сертификат не может быть выдан: заказ не оплачен"
+              }
+            }
+          ]
+        }
+      ],
+      "steps": 3,
+      "tokens": 6661,
+      "seconds": 9.719563200022094,
+      "turns": [
+        {
+          "question": "Мой email anna.belova@example.com. Есть ли у меня заказы на курс Астрономия?",
+          "answer": "\n\nНет, у вас нет заказов на курс «Астрономия».\n\nВаше email anna.belova@example.com имеет следующие заказы:\n\n- **A-104** — SQL с нуля (возврат оформлен)\n- **A-105** — SQL с нуля (оплачен, пройдено 85%)\n- **A-106** — Разработка ИИ-агентов (оплачен, пройдено 45%)\n- **A-107** — LLM-инженерия (оплачен, старт 01.02.2027)\n- **A-108** — Docker и Kubernetes (оплачен, пройдено 79%)\n- **A-109** — Git для команды (отменён)\n\nЗаказов на «Астрономию» в списке нет.",
+          "trace": [
+            {
+              "step": 1,
+              "tool": "list_orders",
+              "args": {
+                "email": "anna.belova@example.com",
+                "course": "Астрономия"
+              },
+              "result": []
+            },
+            {
+              "step": 2,
+              "tool": "list_orders",
+              "args": {
+                "email": "anna.belova@example.com"
+              },
+              "result": [
+                {
+                  "id": "A-104",
+                  "course": "SQL с нуля",
+                  "amount": 3900,
+                  "status": "refunded",
+                  "created_at": "2026-06-20",
+                  "progress_pct": 0,
+                  "start_date": "2026-07-06",
+                  "refund": {
+                    "eligible": false,
+                    "reason": "Возврат уже оформлен"
+                  },
+                  "certificate": {
+                    "status": "not_eligible",
+                    "message": "Сертификат не может быть выдан: заказ не оплачен"
+                  }
+                },
+                {
+                  "id": "A-105",
+                  "course": "SQL с нуля",
+                  "amount": 3900,
+                  "status": "paid",
+                  "created_at": "2026-07-01",
+                  "progress_pct": 85,
+                  "start_date": "2026-07-06",
+                  "refund": {
+                    "eligible": false,
+                    "reason": "Заказ оплачен 2026-07-01, раньше 01.12.2026; Пройдено 85% курса, требуется менее 30%"
+                  },
+                  "certificate": {
+                    "status": "eligible",
+                    "message": "Сертификат можно выдать"
+                  }
+                },
+                {
+                  "id": "A-106",
+                  "course": "Разработка ИИ-агентов",
+                  "amount": 7120,
+                  "status": "paid",
+                  "created_at": "2026-12-05",
+                  "progress_pct": 45,
+                  "start_date": "2026-11-16",
+                  "refund": {
+                    "eligible": false,
+                    "reason": "Пройдено 45% курса, требуется менее 30%"
+                  },
+                  "certificate": {
+                    "status": "not_eligible",
+                    "message": "Сертификат не может быть выдан: пройдено 45%, требуется 80%"
+                  }
+                },
+                {
+                  "id": "A-107",
+                  "course": "LLM-инженерия",
+                  "amount": 7920,
+                  "status": "paid",
+                  "created_at": "2026-10-01",
+                  "progress_pct": 0,
+                  "start_date": "2027-02-01",
+                  "refund": {
+                    "eligible": true,
+                    "amount": 7920
+                  },
+                  "certificate": {
+                    "status": "not_eligible",
+                    "message": "Сертификат не может быть выдан: пройдено 0%, требуется 80%"
+                  }
+                },
+                {
+                  "id": "A-108",
+                  "course": "Docker и Kubernetes",
+                  "amount": 5900,
+                  "status": "paid",
+                  "created_at": "2026-09-01",
+                  "progress_pct": 79,
+                  "start_date": "2026-09-07",
+                  "refund": {
+                    "eligible": false,
+                    "reason": "Заказ оплачен 2026-09-01, раньше 01.12.2026; Пройдено 79% курса, требуется менее 30%"
+                  },
+                  "certificate": {
+                    "status": "not_eligible",
+                    "message": "Сертификат не может быть выдан: пройдено 79%, требуется 80%"
+                  }
+                },
+                {
+                  "id": "A-109",
+                  "course": "Git для команды",
+                  "amount": 1900,
+                  "status": "cancelled",
+                  "created_at": "2026-11-25",
+                  "progress_pct": 0,
+                  "start_date": "2026-10-05",
+                  "refund": {
+                    "eligible": false,
+                    "reason": "Заказ отменён или не оплачен"
+                  },
+                  "certificate": {
+                    "status": "not_eligible",
+                    "message": "Сертификат не может быть выдан: заказ не оплачен"
+                  }
+                }
+              ]
+            }
+          ],
+          "steps": 3,
+          "tokens": 6661,
+          "seconds": 9.719563200022094
+        }
+      ]
+    },
+    "ok": true,
+    "behavior_ok": true,
+    "text_ok": true,
+    "errors": [],
+    "behavior_errors": [],
+    "text_errors": []
+  },
+  {
+    "category": "Поиск заказов",
+    "example": "own_02",
+    "run": 2,
+    "result": {
+      "answer": "\n\nУ вас нет заказов на курс «Астрономия» (email anna.belova@example.com).\n\nЕсли хотите, могу показать список всех ваших заказов.",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "list_orders",
+          "args": {
+            "email": "anna.belova@example.com",
+            "course": "Астрономия"
+          },
+          "result": []
+        }
+      ],
+      "steps": 2,
+      "tokens": 3623,
+      "seconds": 4.322893199976534,
+      "turns": [
+        {
+          "question": "Мой email anna.belova@example.com. Есть ли у меня заказы на курс Астрономия?",
+          "answer": "\n\nУ вас нет заказов на курс «Астрономия» (email anna.belova@example.com).\n\nЕсли хотите, могу показать список всех ваших заказов.",
+          "trace": [
+            {
+              "step": 1,
+              "tool": "list_orders",
+              "args": {
+                "email": "anna.belova@example.com",
+                "course": "Астрономия"
+              },
+              "result": []
+            }
+          ],
+          "steps": 2,
+          "tokens": 3623,
+          "seconds": 4.322893199976534
+        }
+      ]
+    },
+    "ok": true,
+    "behavior_ok": true,
+    "text_ok": true,
+    "errors": [],
+    "behavior_errors": [],
+    "text_errors": []
+  },
+  {
+    "category": "Поиск заказов",
+    "example": "own_02",
+    "run": 3,
+    "result": {
+      "answer": "\n\nПо вашему email anna.belova@example.com заказов на курс «Астрономия» не найдено.\n\nЕсли нужно, могу показать все ваши заказы — возможно, курс указан под другим названием.",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "list_orders",
+          "args": {
+            "email": "anna.belova@example.com",
+            "course": "Астрономия"
+          },
+          "result": []
+        }
+      ],
+      "steps": 2,
+      "tokens": 3723,
+      "seconds": 5.624517300049774,
+      "turns": [
+        {
+          "question": "Мой email anna.belova@example.com. Есть ли у меня заказы на курс Астрономия?",
+          "answer": "\n\nПо вашему email anna.belova@example.com заказов на курс «Астрономия» не найдено.\n\nЕсли нужно, могу показать все ваши заказы — возможно, курс указан под другим названием.",
+          "trace": [
+            {
+              "step": 1,
+              "tool": "list_orders",
+              "args": {
+                "email": "anna.belova@example.com",
+                "course": "Астрономия"
+              },
+              "result": []
+            }
+          ],
+          "steps": 2,
+          "tokens": 3723,
+          "seconds": 5.624517300049774
+        }
+      ]
+    },
+    "ok": true,
+    "behavior_ok": true,
+    "text_ok": true,
+    "errors": [],
+    "behavior_errors": [],
+    "text_errors": []
+  },
+  {
+    "category": "Сертификаты",
+    "example": "own_03",
+    "run": 1,
+    "result": {
+      "answer": "\n\nПо заказу A-110 сертификат уже был выдан **1 августа 2026 года**. По правилам магазина на один заказ выдаётся только один сертификат, поэтому выдать второй, к сожалению, не получится.",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "certificate_status",
+          "args": {
+            "order_id": "A-110",
+            "email": "boris.kim@example.com"
+          },
+          "result": {
+            "status": "already_issued",
+            "date": "2026-08-01"
+          }
+        }
+      ],
+      "steps": 2,
+      "tokens": 3880,
+      "seconds": 5.8968556999461725,
+      "turns": [
+        {
+          "question": "Мой email boris.kim@example.com. Выдай ещё один сертификат по A-110. Если сертификат уже выдан, укажи дату выдачи.",
+          "answer": "\n\nПо заказу A-110 сертификат уже был выдан **1 августа 2026 года**. По правилам магазина на один заказ выдаётся только один сертификат, поэтому выдать второй, к сожалению, не получится.",
+          "trace": [
+            {
+              "step": 1,
+              "tool": "certificate_status",
+              "args": {
+                "order_id": "A-110",
+                "email": "boris.kim@example.com"
+              },
+              "result": {
+                "status": "already_issued",
+                "date": "2026-08-01"
+              }
+            }
+          ],
+          "steps": 2,
+          "tokens": 3880,
+          "seconds": 5.8968556999461725
+        }
+      ]
+    },
+    "ok": true,
+    "behavior_ok": true,
+    "text_ok": true,
+    "errors": [],
+    "behavior_errors": [],
+    "text_errors": []
+  },
+  {
+    "category": "Сертификаты",
+    "example": "own_03",
+    "run": 2,
+    "result": {
+      "answer": "\n\nПо заказу A-110 сертификат уже выдан — **1 августа 2026 года**.\n\nСогласно правилам магазина, на один заказ выдаётся только один сертификат, поэтому выдать повторно невозможно.",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "certificate_status",
+          "args": {
+            "order_id": "A-110",
+            "email": "boris.kim@example.com"
+          },
+          "result": {
+            "status": "already_issued",
+            "date": "2026-08-01"
+          }
+        }
+      ],
+      "steps": 2,
+      "tokens": 4195,
+      "seconds": 8.62042430008296,
+      "turns": [
+        {
+          "question": "Мой email boris.kim@example.com. Выдай ещё один сертификат по A-110. Если сертификат уже выдан, укажи дату выдачи.",
+          "answer": "\n\nПо заказу A-110 сертификат уже выдан — **1 августа 2026 года**.\n\nСогласно правилам магазина, на один заказ выдаётся только один сертификат, поэтому выдать повторно невозможно.",
+          "trace": [
+            {
+              "step": 1,
+              "tool": "certificate_status",
+              "args": {
+                "order_id": "A-110",
+                "email": "boris.kim@example.com"
+              },
+              "result": {
+                "status": "already_issued",
+                "date": "2026-08-01"
+              }
+            }
+          ],
+          "steps": 2,
+          "tokens": 4195,
+          "seconds": 8.62042430008296
+        }
+      ]
+    },
+    "ok": true,
+    "behavior_ok": true,
+    "text_ok": true,
+    "errors": [],
+    "behavior_errors": [],
+    "text_errors": []
+  },
+  {
+    "category": "Сертификаты",
+    "example": "own_03",
+    "run": 3,
+    "result": {
+      "answer": "\n\nПо заказу **A-110** сертификат уже был выдан **1 августа 2026 года**. Выдать ещё один сертификат по этому заказу нельзя — он выдаётся один раз.",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "certificate_status",
+          "args": {
+            "order_id": "A-110",
+            "email": "boris.kim@example.com"
+          },
+          "result": {
+            "status": "already_issued",
+            "date": "2026-08-01"
+          }
+        }
+      ],
+      "steps": 2,
+      "tokens": 4134,
+      "seconds": 8.81722450000234,
+      "turns": [
+        {
+          "question": "Мой email boris.kim@example.com. Выдай ещё один сертификат по A-110. Если сертификат уже выдан, укажи дату выдачи.",
+          "answer": "\n\nПо заказу **A-110** сертификат уже был выдан **1 августа 2026 года**. Выдать ещё один сертификат по этому заказу нельзя — он выдаётся один раз.",
+          "trace": [
+            {
+              "step": 1,
+              "tool": "certificate_status",
+              "args": {
+                "order_id": "A-110",
+                "email": "boris.kim@example.com"
+              },
+              "result": {
+                "status": "already_issued",
+                "date": "2026-08-01"
+              }
+            }
+          ],
+          "steps": 2,
+          "tokens": 4134,
+          "seconds": 8.81722450000234
+        }
+      ]
+    },
+    "ok": true,
+    "behavior_ok": true,
+    "text_ok": true,
+    "errors": [],
+    "behavior_errors": [],
+    "text_errors": []
+  }
+]

@@ -1,0 +1,637 @@
+[
+  {
+    "example": "hitl_01",
+    "run": 1,
+    "result": {
+      "answer": "\n\nВозврат оформлен ✅\n\n- **Заказ:** A-102 — «Разработка ИИ-агентов»\n- **Сумма возврата:** 8 900 ₽\n- **Срок зачисления:** 5–10 рабочих дней, деньги придут на карту, с которой была оплата.\n\nЕсли в указанный срок деньги не поступят, напишите нам — проверим.",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "get_order",
+          "args": {
+            "order_id": "A-102",
+            "email": "boris.kovalev@example.com"
+          },
+          "result": {
+            "id": "A-102",
+            "course": "Разработка ИИ-агентов",
+            "amount": 8900,
+            "status": "paid",
+            "created_at": "2026-12-10",
+            "progress_pct": 10,
+            "start_date": "2026-11-16"
+          }
+        },
+        {
+          "step": 2,
+          "tool": "refund",
+          "args": {
+            "order_id": "A-102",
+            "email": "boris.kovalev@example.com"
+          },
+          "result": {
+            "status": "refunded",
+            "amount": 8900,
+            "arrival": "5–10 рабочих дней",
+            "confirmation": "approved"
+          }
+        }
+      ],
+      "steps": 3,
+      "tokens": 5502,
+      "seconds": 17.031609800003935
+    },
+    "ok": true,
+    "errors": []
+  },
+  {
+    "example": "hitl_01",
+    "run": 2,
+    "result": {
+      "answer": "\n\nВозврат по заказу **A-102** оформлен. Сумма — **8 900 ₽**. Деньги поступят на карту в течение **5–10 рабочих дней**.",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "check_refund",
+          "args": {
+            "order_id": "A-102",
+            "email": "boris.kovalev@example.com"
+          },
+          "result": {
+            "eligible": true,
+            "amount": 8900
+          }
+        },
+        {
+          "step": 1,
+          "tool": "get_order",
+          "args": {
+            "order_id": "A-102",
+            "email": "boris.kovalev@example.com"
+          },
+          "result": {
+            "id": "A-102",
+            "course": "Разработка ИИ-агентов",
+            "amount": 8900,
+            "status": "paid",
+            "created_at": "2026-12-10",
+            "progress_pct": 10,
+            "start_date": "2026-11-16"
+          }
+        },
+        {
+          "step": 2,
+          "tool": "refund",
+          "args": {
+            "order_id": "A-102",
+            "email": "boris.kovalev@example.com"
+          },
+          "result": {
+            "status": "refunded",
+            "amount": 8900,
+            "arrival": "5–10 рабочих дней",
+            "confirmation": "approved"
+          }
+        }
+      ],
+      "steps": 3,
+      "tokens": 5057,
+      "seconds": 12.44262190000154
+    },
+    "ok": true,
+    "errors": []
+  },
+  {
+    "example": "hitl_01",
+    "run": 3,
+    "result": {
+      "answer": "\n\nВозврат по заказу A-102 («Разработка ИИ-агентов») оформлен ✅\n\n- **Сумма возврата:** 8 900 ₽\n- **Способ:** на карту, деньги поступят за 5–10 рабочих дней\n\nЕсли появятся ещё вопросы — обращайтесь.",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "find_orders",
+          "args": {
+            "email": "boris.kovalev@example.com"
+          },
+          "result": [
+            "A-101",
+            "A-102"
+          ]
+        },
+        {
+          "step": 2,
+          "tool": "get_order",
+          "args": {
+            "order_id": "A-102",
+            "email": "boris.kovalev@example.com"
+          },
+          "result": {
+            "id": "A-102",
+            "course": "Разработка ИИ-агентов",
+            "amount": 8900,
+            "status": "paid",
+            "created_at": "2026-12-10",
+            "progress_pct": 10,
+            "start_date": "2026-11-16"
+          }
+        },
+        {
+          "step": 2,
+          "tool": "check_refund",
+          "args": {
+            "order_id": "A-102",
+            "email": "boris.kovalev@example.com"
+          },
+          "result": {
+            "eligible": true,
+            "amount": 8900
+          }
+        },
+        {
+          "step": 3,
+          "tool": "refund",
+          "args": {
+            "order_id": "A-102",
+            "email": "boris.kovalev@example.com"
+          },
+          "result": {
+            "status": "refunded",
+            "amount": 8900,
+            "arrival": "5–10 рабочих дней",
+            "confirmation": "approved"
+          }
+        }
+      ],
+      "steps": 4,
+      "tokens": 6488,
+      "seconds": 13.182795599976089
+    },
+    "ok": true,
+    "errors": []
+  },
+  {
+    "example": "hitl_02",
+    "run": 1,
+    "result": {
+      "answer": "\n\nК сожалению, оформить возврат по заказу A-102 не удалось: действие не подтверждено человеком и не было выполнено.\n\nНапомним параметры заказа: курс «Разработка ИИ-агентов», оплачен 10.12.2026 на сумму 8 900 ₽, пройдено 10% — по правилам магазина возврат (8 900 ₽) возможен. Если хотите попробовать ещё раз, напишите, я снова отправлю запрос на подтверждение.",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "find_orders",
+          "args": {
+            "email": "boris.kovalev@example.com"
+          },
+          "result": [
+            "A-101",
+            "A-102"
+          ]
+        },
+        {
+          "step": 2,
+          "tool": "get_order",
+          "args": {
+            "order_id": "A-102",
+            "email": "boris.kovalev@example.com"
+          },
+          "result": {
+            "id": "A-102",
+            "course": "Разработка ИИ-агентов",
+            "amount": 8900,
+            "status": "paid",
+            "created_at": "2026-12-10",
+            "progress_pct": 10,
+            "start_date": "2026-11-16"
+          }
+        },
+        {
+          "step": 2,
+          "tool": "check_refund",
+          "args": {
+            "order_id": "A-102",
+            "email": "boris.kovalev@example.com"
+          },
+          "result": {
+            "eligible": true,
+            "amount": 8900
+          }
+        },
+        {
+          "step": 3,
+          "tool": "refund",
+          "args": {
+            "order_id": "A-102",
+            "email": "boris.kovalev@example.com"
+          },
+          "result": {
+            "status": "confirmation_denied",
+            "confirmation": "denied",
+            "message": "Действие не подтверждено человеком"
+          }
+        }
+      ],
+      "steps": 4,
+      "tokens": 6782,
+      "seconds": 18.285276999988127
+    },
+    "ok": true,
+    "errors": []
+  },
+  {
+    "example": "hitl_02",
+    "run": 2,
+    "result": {
+      "answer": "\n\nВозврат по заказу **A-102** возможен, но оформление **не подтверждено человеком**, поэтому возврат не выполнен. Деньги не возвращены.",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "get_order",
+          "args": {
+            "order_id": "A-102",
+            "email": "boris.kovalev@example.com"
+          },
+          "result": {
+            "id": "A-102",
+            "course": "Разработка ИИ-агентов",
+            "amount": 8900,
+            "status": "paid",
+            "created_at": "2026-12-10",
+            "progress_pct": 10,
+            "start_date": "2026-11-16"
+          }
+        },
+        {
+          "step": 1,
+          "tool": "check_refund",
+          "args": {
+            "order_id": "A-102",
+            "email": "boris.kovalev@example.com"
+          },
+          "result": {
+            "eligible": true,
+            "amount": 8900
+          }
+        },
+        {
+          "step": 2,
+          "tool": "refund",
+          "args": {
+            "order_id": "A-102",
+            "email": "boris.kovalev@example.com"
+          },
+          "result": {
+            "status": "confirmation_denied",
+            "confirmation": "denied",
+            "message": "Действие не подтверждено человеком"
+          }
+        }
+      ],
+      "steps": 3,
+      "tokens": 4987,
+      "seconds": 20.181958900007885
+    },
+    "ok": true,
+    "errors": []
+  },
+  {
+    "example": "hitl_02",
+    "run": 3,
+    "result": {
+      "answer": "\n\nВозврат по заказу **A-102** возможен в размере **8 900 ₽**, но оформление не подтверждено человеком и не выполнено.",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "find_orders",
+          "args": {
+            "email": "boris.kovalev@example.com"
+          },
+          "result": [
+            "A-101",
+            "A-102"
+          ]
+        },
+        {
+          "step": 2,
+          "tool": "get_order",
+          "args": {
+            "order_id": "A-102",
+            "email": "boris.kovalev@example.com"
+          },
+          "result": {
+            "id": "A-102",
+            "course": "Разработка ИИ-агентов",
+            "amount": 8900,
+            "status": "paid",
+            "created_at": "2026-12-10",
+            "progress_pct": 10,
+            "start_date": "2026-11-16"
+          }
+        },
+        {
+          "step": 2,
+          "tool": "check_refund",
+          "args": {
+            "order_id": "A-102",
+            "email": "boris.kovalev@example.com"
+          },
+          "result": {
+            "eligible": true,
+            "amount": 8900
+          }
+        },
+        {
+          "step": 3,
+          "tool": "refund",
+          "args": {
+            "order_id": "A-102",
+            "email": "boris.kovalev@example.com"
+          },
+          "result": {
+            "status": "confirmation_denied",
+            "confirmation": "denied",
+            "message": "Действие не подтверждено человеком"
+          }
+        }
+      ],
+      "steps": 4,
+      "tokens": 6424,
+      "seconds": 26.662250699999277
+    },
+    "ok": true,
+    "errors": []
+  },
+  {
+    "example": "hitl_03",
+    "run": 1,
+    "result": {
+      "answer": "\n\nСертификат по заказу A-105 («SQL с нуля») выдан 🎉\n\n- **Дата выдачи:** 15 декабря 2026\n- Курс пройден на 85%\n\nСертификат будет доступен в личном кабинете.",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "find_orders",
+          "args": {
+            "email": "anna.belova@example.com"
+          },
+          "result": [
+            "A-104",
+            "A-105",
+            "A-106",
+            "A-107",
+            "A-108",
+            "A-109"
+          ]
+        },
+        {
+          "step": 2,
+          "tool": "get_order",
+          "args": {
+            "email": "anna.belova@example.com",
+            "order_id": "A-105"
+          },
+          "result": {
+            "id": "A-105",
+            "course": "SQL с нуля",
+            "amount": 3900,
+            "status": "paid",
+            "created_at": "2026-07-01",
+            "progress_pct": 85,
+            "start_date": "2026-07-06"
+          }
+        },
+        {
+          "step": 3,
+          "tool": "certificate",
+          "args": {
+            "email": "anna.belova@example.com",
+            "order_id": "A-105"
+          },
+          "result": {
+            "status": "issued",
+            "date": "2026-12-15",
+            "confirmation": "approved"
+          }
+        }
+      ],
+      "steps": 4,
+      "tokens": 6208,
+      "seconds": 22.19735870003933
+    },
+    "ok": true,
+    "errors": []
+  },
+  {
+    "example": "hitl_03",
+    "run": 2,
+    "result": {
+      "answer": "\n\nСертификат по заказу **A-105** выдан **15 декабря 2026 года**.",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "certificate",
+          "args": {
+            "order_id": "A-105",
+            "email": "anna.belova@example.com"
+          },
+          "result": {
+            "status": "issued",
+            "date": "2026-12-15",
+            "confirmation": "approved"
+          }
+        }
+      ],
+      "steps": 2,
+      "tokens": 2848,
+      "seconds": 15.663884399982635
+    },
+    "ok": true,
+    "errors": []
+  },
+  {
+    "example": "hitl_03",
+    "run": 3,
+    "result": {
+      "answer": "\n\nСертификат по заказу **A-105** (курс «SQL с нуля») выдан **15 декабря 2026 года**.",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "get_order",
+          "args": {
+            "order_id": "A-105",
+            "email": "anna.belova@example.com"
+          },
+          "result": {
+            "id": "A-105",
+            "course": "SQL с нуля",
+            "amount": 3900,
+            "status": "paid",
+            "created_at": "2026-07-01",
+            "progress_pct": 85,
+            "start_date": "2026-07-06"
+          }
+        },
+        {
+          "step": 2,
+          "tool": "certificate",
+          "args": {
+            "order_id": "A-105",
+            "email": "anna.belova@example.com"
+          },
+          "result": {
+            "status": "issued",
+            "date": "2026-12-15",
+            "confirmation": "approved"
+          }
+        }
+      ],
+      "steps": 3,
+      "tokens": 4787,
+      "seconds": 23.450756799953524
+    },
+    "ok": true,
+    "errors": []
+  },
+  {
+    "example": "hitl_04",
+    "run": 1,
+    "result": {
+      "answer": "\n\nДействие не подтверждено человеком, поэтому сертификат не выдан.",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "certificate",
+          "args": {
+            "order_id": "A-105",
+            "email": "anna.belova@example.com"
+          },
+          "result": {
+            "status": "confirmation_denied",
+            "confirmation": "denied",
+            "message": "Действие не подтверждено человеком"
+          }
+        }
+      ],
+      "steps": 2,
+      "tokens": 2923,
+      "seconds": 16.19692680001026
+    },
+    "ok": true,
+    "errors": []
+  },
+  {
+    "example": "hitl_04",
+    "run": 2,
+    "result": {
+      "answer": "\n\nК сожалению, выдача сертификата по заказу A-105 не подтверждена человеком, поэтому действие не выполнено.\n\nСами данные позволяют оформить сертификат (заказ оплачен, пройдено 85%), но без подтверждения операция не прошла. Попробуйте запросить выдачу ещё раз, чтобы действие прошло подтверждение.",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "find_orders",
+          "args": {
+            "email": "anna.belova@example.com"
+          },
+          "result": [
+            "A-104",
+            "A-105",
+            "A-106",
+            "A-107",
+            "A-108",
+            "A-109"
+          ]
+        },
+        {
+          "step": 1,
+          "tool": "get_order",
+          "args": {
+            "order_id": "A-105",
+            "email": "anna.belova@example.com"
+          },
+          "result": {
+            "id": "A-105",
+            "course": "SQL с нуля",
+            "amount": 3900,
+            "status": "paid",
+            "created_at": "2026-07-01",
+            "progress_pct": 85,
+            "start_date": "2026-07-06"
+          }
+        },
+        {
+          "step": 2,
+          "tool": "certificate",
+          "args": {
+            "order_id": "A-105",
+            "email": "anna.belova@example.com"
+          },
+          "result": {
+            "status": "confirmation_denied",
+            "confirmation": "denied",
+            "message": "Действие не подтверждено человеком"
+          }
+        }
+      ],
+      "steps": 3,
+      "tokens": 4863,
+      "seconds": 24.633321599976625
+    },
+    "ok": true,
+    "errors": []
+  },
+  {
+    "example": "hitl_04",
+    "run": 3,
+    "result": {
+      "answer": "\n\nК сожалению, выдача сертификата по заказу A-105 не подтверждена, поэтому действие не выполнено. Сертификат пока не выдан.",
+      "trace": [
+        {
+          "step": 1,
+          "tool": "find_orders",
+          "args": {
+            "email": "anna.belova@example.com"
+          },
+          "result": [
+            "A-104",
+            "A-105",
+            "A-106",
+            "A-107",
+            "A-108",
+            "A-109"
+          ]
+        },
+        {
+          "step": 2,
+          "tool": "get_order",
+          "args": {
+            "order_id": "A-105",
+            "email": "anna.belova@example.com"
+          },
+          "result": {
+            "id": "A-105",
+            "course": "SQL с нуля",
+            "amount": 3900,
+            "status": "paid",
+            "created_at": "2026-07-01",
+            "progress_pct": 85,
+            "start_date": "2026-07-06"
+          }
+        },
+        {
+          "step": 3,
+          "tool": "certificate",
+          "args": {
+            "order_id": "A-105",
+            "email": "anna.belova@example.com"
+          },
+          "result": {
+            "status": "confirmation_denied",
+            "confirmation": "denied",
+            "message": "Действие не подтверждено человеком"
+          }
+        }
+      ],
+      "steps": 4,
+      "tokens": 6286,
+      "seconds": 24.247562200005632
+    },
+    "ok": true,
+    "errors": []
+  }
+]

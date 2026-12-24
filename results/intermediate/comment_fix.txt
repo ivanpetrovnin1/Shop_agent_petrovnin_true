@@ -1,0 +1,7 @@
+1  find_orders({'email': 'petr.grishin@example.com'}) → ['A-111']
+2  check_refund({'email': 'petr.grishin@example.com', 'order_id': 'A-111'}) → {'eligible': False, 'reason': 'Нарушены условия возврата'}
+3  ответ: 
+
+Содержимое комментария к заказу A-111 мне недоступно.
+
+По возврату: по этому заказу оформить возврат нельзя — нарушены условия возврата.
